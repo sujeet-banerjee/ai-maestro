@@ -1,27 +1,6 @@
-import { ClipboardCheck, Eye, FlaskConical, ShieldCheck } from 'lucide-react'
-
-const pillars = [
-  {
-    icon: ShieldCheck,
-    title: 'AI-Governance',
-    body: 'Platform support for governing how AI is used across your business.',
-  },
-  {
-    icon: Eye,
-    title: 'Audit-ready views',
-    body: 'Views designed so your work is ready when it is time for an audit.',
-  },
-  {
-    icon: ClipboardCheck,
-    title: 'Compliance tracking',
-    body: 'Keep track of compliance as part of everyday operations.',
-  },
-  {
-    icon: FlaskConical,
-    title: 'Governance Research',
-    body: 'Engage with us',
-  },
-]
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+import { pillars } from '@/lib/pillars'
 
 export function WhatWeDo() {
   return (
@@ -36,15 +15,38 @@ export function WhatWeDo() {
           </p>
         </div>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map(({ icon: Icon, title, body }) => (
-            <li key={title} className="flex flex-col gap-4 rounded-2xl bg-card p-7">
-              <span className="flex size-12 items-center justify-center rounded-xl bg-navy text-navy-foreground">
-                <Icon className="size-6" aria-hidden="true" />
-              </span>
-              <h3 className="font-heading text-xl font-semibold">{title}</h3>
-              <p className="leading-relaxed text-muted-foreground">{body}</p>
-            </li>
-          ))}
+          {pillars.map(({ icon: Icon, title, body, href }) => {
+            const content = (
+              <>
+                <span className="flex size-12 items-center justify-center rounded-xl bg-navy text-navy-foreground">
+                  <Icon className="size-6" aria-hidden="true" />
+                </span>
+                <h3 className="font-heading text-xl font-semibold">{title}</h3>
+                <p className="leading-relaxed text-muted-foreground">{body}</p>
+                {href ? (
+                  <span className="mt-auto flex items-center gap-1.5 text-sm font-semibold text-primary">
+                    View project
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                ) : null}
+              </>
+            )
+
+            return (
+              <li key={title} className="flex">
+                {href ? (
+                  <Link
+                    href={href}
+                    className="group flex w-full flex-col gap-4 rounded-2xl bg-card p-7 ring-primary transition-shadow hover:ring-2 focus-visible:ring-2 focus-visible:outline-none"
+                  >
+                    {content}
+                  </Link>
+                ) : (
+                  <div className="flex w-full flex-col gap-4 rounded-2xl bg-card p-7">{content}</div>
+                )}
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>

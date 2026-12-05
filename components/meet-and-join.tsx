@@ -1,7 +1,7 @@
 import { Mail, Video } from 'lucide-react'
 import { mailto, site } from '@/lib/site'
 
-export function MeetAndJoin() {
+export function MeetAndJoin({ href = mailto }: { href?: string }) {
   return (
     <section id="meet" className="scroll-mt-20">
       <div className="mx-auto grid max-w-6xl gap-5 px-5 pb-20 md:grid-cols-2 md:pb-24">
@@ -23,7 +23,7 @@ export function MeetAndJoin() {
           <h2 className="font-heading text-2xl font-semibold tracking-tight md:text-3xl">How to join</h2>
           <p className="text-lg leading-relaxed text-navy-foreground/80">Reach out over email &mdash; we&apos;d love to hear from you.</p>
           <a
-            href={mailto}
+            href={href}
             className="w-fit max-w-full break-all rounded-full bg-navy-foreground px-6 py-3 font-semibold text-navy transition-opacity hover:opacity-90"
           >
             {site.email}

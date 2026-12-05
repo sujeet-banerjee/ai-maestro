@@ -2,16 +2,16 @@ import { mailto, site } from '@/lib/site'
 import { Logo } from '@/components/logo'
 
 const links = [
-  { href: '#what-we-do', label: 'What we do' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#meet', label: 'Meet' },
+  { href: '/#what-we-do', label: 'What we do' },
+  { href: '/#projects', label: 'Projects' },
+  { href: '/#meet', label: 'Meet' },
 ]
 
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
-        <a href="#top" className="flex items-center gap-2" aria-label={`${site.name} home`}>
+        <a href="/" className="flex items-center gap-2" aria-label={`${site.name} home`}>
           <Logo />
           <span className="font-heading text-lg font-semibold tracking-tight">{site.name}</span>
         </a>

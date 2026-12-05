@@ -4,4 +4,8 @@ export const site = {
   email: 'sujeet.banerjee@gmail.com',
 }
 
-export const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Joining ai-maestro')}`
+export function mailtoFor(subject: string) {
+  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}`
+}
+
+export const mailto = mailtoFor('Joining ai-maestro')
